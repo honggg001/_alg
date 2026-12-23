@@ -1,0 +1,51 @@
+HW14  |  Lean 4  /  IcePath
+
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ lake exe icepath
+【冰湖小車】4 × 4，不打滑。座標為 (列,欄)，從 0 開始。
+D 下  R 右  U 上  L 左
+
+[1] 預設地圖，自動尋路
+指令  DDRDRR
+座標  (0,0) → (1,0) → (2,0) → (2,1) → (3,1) → (3,2) → (3,3)
+結果  6 步，到達終點，獎勵 1
+
+[2] 嘗試直接向下再向右
+指令  DR
+座標  (0,0) → (1,0) → (1,1)
+結果  2 步，掉進洞，獎勵 0
+
+[3] 新增洞 (2,1)，重新尋路
+指令  RRDDDR
+座標  (0,0) → (0,1) → (0,2) → (1,2) → (2,2) → (3,2) → (3,3)
+結果  6 步，到達終點，獎勵 1
+
+[4] 封住起點的兩個出口
+無可行路徑。
+
+$ lake exe icepath --test
+[PASS] 起點向上、向左不會越界
+[PASS] 右下邊界不會越界
+[PASS] 空指令停在起點
+[PASS] DR 掉進第一個洞
+[PASS] 掉進洞後不能繼續走
+[PASS] 預設地圖找到 DDRDRR
+[PASS] 回放成功，抵達後忽略後續指令
+[PASS] 封住 (2,1) 後改走 RRDDDR
+[PASS] 起點兩個出口都封住，搜尋回傳 none
+[PASS] 起點或終點是洞會回報無解
+[PASS] 可以讀取小寫指令
+[PASS] 拒絕未知的指令
+12/12 項測試通過
+
+$ lake env lean Audit.lean
+16384 張地圖全部通過。可達 3828 張，無解 12556 張。
+'IcePath.stays_terminal' depends on axioms: [propext, Quot.sound]
+'IcePath.one_step_bound' depends on axioms: [propext, Quot.sound]
+'IcePath.walk_bound' depends on axioms: [propext, Quot.sound]
+'IcePath.at_least_six' depends on axioms: [propext, Quot.sound]
+'IcePath.bfs_result' depends on axioms: [propext, Quot.sound]
+'IcePath.replay_ok' depends on axioms: [propext, Quot.sound]
+'IcePath.bfs_shortest' depends on axioms: [propext, Quot.sound]

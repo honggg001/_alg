@@ -1,0 +1,7 @@
+name = "icepath"
+version = "1.0.0"
+defaultTargets = ["icepath"]
+
+[[lean_exe]]
+name = "icepath"
+root = "Main"
